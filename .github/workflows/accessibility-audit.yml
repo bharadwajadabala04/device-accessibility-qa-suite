@@ -1,0 +1,17 @@
+name: Accessibility Audit
+on: [push, workflow_dispatch]
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: pip install -r requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/test_accessibility.py
+      - uses: actions/upload-artifact@v5
+        with:
+          name: accessibility-audit-csv
+          path: audit_report.csv
